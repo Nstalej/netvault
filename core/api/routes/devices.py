@@ -236,7 +236,7 @@ def _parse_ruckus_security(raw: str) -> str:
 
 
 def _parse_airtime(raw: str) -> Dict[str, Optional[int]]:
-    metrics = {"total": None, "busy": None, "tx": None, "rx": None}
+    metrics: Dict[str, Optional[int]] = {"total": None, "busy": None, "tx": None, "rx": None}
     if not raw:
         return metrics
 
@@ -377,7 +377,9 @@ async def _fetch_ruckus_live_data(connector: Any, device: Dict[str, Any]) -> Dic
             "netmask": ip_map.get("netmask", "unknown"),
             "gateway": ip_map.get("gateway", "unknown"),
             "wlans": wlans,
-            "airtime": airtime_total if has_airtime else {"total": None, "busy": None, "tx": None, "rx": None},
+            "airtime": airtime_total
+            if has_airtime
+            else dict(total=None, busy=None, tx=None, rx=None),
         }
     finally:
         if connector.is_connected:
@@ -420,6 +422,12 @@ def get_db(request: Request) -> DatabaseManager:
 
 def get_manager(request: Request) -> DeviceManager:
     return request.app.state.device_manager
+
+
+@router.get("/api/devices/poll-status")
+async def get_poll_status(manager: DeviceManager = Depends(get_manager)):
+    """Return current scheduled polling status and last summary."""
+    return manager.get_polling_status()
 
 @router.get("/api/devices", response_model=List[Dict[str, Any]])
 async def list_devices(db: DatabaseManager = Depends(get_db)):
@@ -722,6 +730,7 @@ async def test_all_devices(manager: DeviceManager = Depends(get_manager)):
         "offline": offline,
         "results": results
     }
+
 
 @router.get("/api/devices/{device_id}/interfaces")
 async def get_device_interfaces(
