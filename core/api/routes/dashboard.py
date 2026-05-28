@@ -16,7 +16,7 @@ def get_templates(request: Request):
 async def get_dashboard(request: Request, templates=Depends(get_templates)):
     """Serve the main monitoring dashboard"""
     config = request.app.state.config
-    return templates.TemplateResponse("dashboard.html", {
+    return templates.TemplateResponse(request, "dashboard.html", {
         "request": request,
         "active_page": "dashboard",
         "version": config.app.version,
@@ -28,7 +28,7 @@ async def get_dashboard(request: Request, templates=Depends(get_templates)):
 async def get_devices_page(request: Request, templates=Depends(get_templates)):
     """Serve the device management page"""
     config = request.app.state.config
-    return templates.TemplateResponse("devices.html", {
+    return templates.TemplateResponse(request, "devices.html", {
         "request": request,
         "active_page": "devices",
         "version": config.app.version,
@@ -44,7 +44,7 @@ async def get_device_detail_page(
 ):
     """Serve the per-device operational data page"""
     config = request.app.state.config
-    return templates.TemplateResponse("device_detail.html", {
+    return templates.TemplateResponse(request, "device_detail.html", {
         "request": request,
         "active_page": "devices",
         "device_id": device_id,
@@ -59,7 +59,7 @@ async def get_agents_page(request: Request, templates=Depends(get_templates)):
     # Pass the agent auth token from environment/config if available
     agent_token = os.getenv("AGENT_AUTH_TOKEN", "AGENT_AUTH_TOKEN_NOT_SET")
     
-    return templates.TemplateResponse("agents.html", {
+    return templates.TemplateResponse(request, "agents.html", {
         "request": request,
         "active_page": "agents",
         "version": config.app.version,
@@ -71,7 +71,7 @@ async def get_agents_page(request: Request, templates=Depends(get_templates)):
 async def get_audit_page(request: Request, templates=Depends(get_templates)):
     """Serve the audit results page"""
     config = request.app.state.config
-    return templates.TemplateResponse("audit.html", {
+    return templates.TemplateResponse(request, "audit.html", {
         "request": request,
         "active_page": "audit",
         "version": config.app.version,
@@ -82,7 +82,7 @@ async def get_audit_page(request: Request, templates=Depends(get_templates)):
 async def get_settings_page(request: Request, templates=Depends(get_templates)):
     """Serve the application settings page"""
     config = request.app.state.config
-    return templates.TemplateResponse("settings.html", {
+    return templates.TemplateResponse(request, "settings.html", {
         "request": request,
         "active_page": "settings",
         "config": config,
