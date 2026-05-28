@@ -1,0 +1,9 @@
+* @Nstalej
+
+# Security-sensitive areas should always be reviewed carefully.
+/core/ @Nstalej
+/connectors/ @Nstalej
+/api/ @Nstalej
+/.github/ @Nstalej
+Dockerfile @Nstalej
+requirements*.txt @Nstalej

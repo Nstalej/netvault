@@ -1,0 +1,42 @@
+name: Bug report
+
+description: Report a reproducible defect in NetVault
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Redact credentials, tokens, device passwords, private IP inventories, and customer data before posting.
+      render: text
+  - type: checkboxes
+    id: security
+    attributes:
+      label: Security hygiene
+      options:
+        - label: I have removed secrets, credentials, private keys, and sensitive infrastructure data from this report.
+          required: true
