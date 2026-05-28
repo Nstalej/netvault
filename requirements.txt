@@ -13,7 +13,7 @@ pydantic==2.13.*
 pydantic-settings==2.12.*
 
 # Security
-cryptography==46.*
+cryptography==48.*
 python-jose[cryptography]==3.5.*
 passlib[bcrypt]==1.7.4
 python-multipart==0.0.29
