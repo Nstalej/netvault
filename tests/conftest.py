@@ -112,6 +112,23 @@ async def test_app(test_settings, test_db, test_vault, test_device_manager):
     app.state.start_time = datetime.now(timezone.utc)
     app.state.local_ip = "127.0.0.1"
 
+    from core.api.deps import get_current_user, require_admin, require_editor_or_above
+    from core.database.models import UserRole
+
+    async def _test_admin_user():
+        return {
+            "id": 1,
+            "email": "admin@example.test",
+            "full_name": "Test Admin",
+            "role": UserRole.ADMIN.value,
+            "locale": "en",
+            "is_active": True,
+        }
+
+    app.dependency_overrides[get_current_user] = _test_admin_user
+    app.dependency_overrides[require_admin] = _test_admin_user
+    app.dependency_overrides[require_editor_or_above] = _test_admin_user
+
     yield app
 
 
