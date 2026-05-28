@@ -14,8 +14,9 @@ build/
 venv/
 .venv/
 
-#Claude
-.claude/
+# Claude / AI-agent local state
+.claude/*
+!.claude/settings.json
 
 # Environment & Credentials (CRITICAL)
 .env
