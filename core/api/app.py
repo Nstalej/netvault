@@ -107,9 +107,6 @@ async def lifespan(app: FastAPI):
         if hasattr(app.state, "device_manager"):
             await app.state.device_manager.stop_scheduled_polling()
         if hasattr(app.state, "scheduler"):
-        if hasattr(app.state, 'device_manager'):
-            await app.state.device_manager.stop_scheduled_polling()
-        if hasattr(app.state, 'scheduler'):
             await app.state.scheduler.stop()
         if hasattr(app.state, "db"):
             await app.state.db.disconnect()
@@ -167,6 +164,7 @@ def create_app(config: Settings) -> FastAPI:
             """Serve device detail page by id."""
             config = request.app.state.config
             return request.app.state.templates.TemplateResponse(
+                request,
                 "device_detail.html",
                 {
                     "request": request,
