@@ -1,27 +1,90 @@
-# 🛡️ NetVault — Network Monitor & Auditor
+# NetVault — Network Monitoring, Auditing & AI-Assisted Support
 
-Open source network monitoring and auditing platform. Docker-based, MCP-ready,
-with a web dashboard for real-time infrastructure visibility.
+NetVault is an open-source portfolio project for **network monitoring, infrastructure auditing, and AI-assisted technical support workflows**. It is designed around real operational needs: documenting devices, checking network health, collecting evidence, reviewing audit results, and turning recurring incidents into reusable runbooks.
 
-## Features
+This repository demonstrates applied experience in **network/infrastructure support, Python tooling, Docker-based deployment, technical documentation, and AI-assisted operations**.
 
-- **Network Device Monitoring** — SNMP, SSH, and REST API connectors for
-  MikroTik, Cisco, Sophos, and other network equipment
-- **Active Directory Auditing** — Remote Windows agent for AD health checks,
-  GPO verification, user auditing, and replication monitoring
-- **Web Dashboard** — Real-time status, audit results, and alerts
-- **MCP Integration** — Connect with Claude AI or other LLMs for intelligent
-  network analysis
-- **Modular Architecture** — Enable only what you need, add connectors as
-  your infrastructure grows
-- **Docker-First** — Deploy anywhere with `docker compose up -d`
+## Why this project matters
 
-## Quick Start
+Network and infrastructure teams often need clear answers to questions like:
 
-### 1. Clone the repository
+- Which devices are active, reachable, or failing?
+- What changed in the environment?
+- Are configuration, connectivity, or audit checks passing?
+- What evidence should be attached to a support ticket?
+- Can an AI assistant help summarize findings without replacing engineering judgment?
+
+NetVault explores that workflow through a practical support-oriented platform.
+
+## Core capabilities
+
+- **Network device inventory** — register and organize routers, switches, firewalls, servers, and infrastructure endpoints.
+- **Health and audit workflows** — collect status checks and audit evidence for operational visibility.
+- **SNMP, SSH, and REST connector direction** — support for common infrastructure integration patterns.
+- **Web dashboard** — operational views for devices, audit status, topology, and alerts.
+- **Docker-first deployment** — local or server-based deployment using Docker Compose.
+- **MCP / AI-ready architecture** — expose infrastructure context to AI tools for summarization, diagnostics, and support workflows.
+- **Technical documentation focus** — guides, API notes, and runbook-style support material.
+
+## Portfolio relevance
+
+This project is positioned for roles such as:
+
+- Technical Support Engineer
+- Network Support Engineer
+- Infrastructure Support Specialist
+- Cloud / Linux Support Engineer
+- NOC Analyst or Technical Operations Analyst
+- Support Operations / Knowledge Base Specialist
+- AI Automation Specialist for technical operations
+
+It shows the ability to combine:
+
+- Network troubleshooting fundamentals
+- Structured documentation
+- Python backend development
+- Dockerized services
+- Dashboard-based operational visibility
+- AI-assisted support concepts
+
+## Architecture
+
+```text
+[Support Engineer / AI Assistant]
+              |
+              v
+        [MCP Server / API]
+              |
+              v
+        [Core Engine]
+      /       |       \
+     v        v        v
+[Devices] [Audits] [Alerts]
+     |        |        |
+     v        v        v
+[SNMP/SSH] [Database] [Dashboard]
+```
+
+## Repository structure
+
+```text
+netvault/
+├── core/                 # Python backend, API, engine, database, dashboard
+├── frontend/             # React/Vite frontend
+├── agents/               # Remote agent concepts, including Windows AD agent
+├── docs/                 # Quickstart, API docs, setup guides, support material
+├── scripts/              # Verification, setup, seed, and helper scripts
+├── tests/                # Unit, integration, and e2e test structure
+├── docker-compose.yml    # Docker deployment entry point
+└── requirements.txt      # Python dependencies
+```
+
+## Quick start
+
+### 1. Clone
 
 ```bash
-git clone https://github.com/nstalej/netvault.git
+git clone https://github.com/Nstalej/netvault.git
 cd netvault
 ```
 
@@ -29,50 +92,80 @@ cd netvault
 
 ```bash
 cp .env.example .env
-# Edit .env with your settings (timezone, ports, secret keys)
+# Edit .env with local ports, timezone, credentials, and secrets.
 ```
 
-### 3. Launch
+### 3. Launch with Docker Compose
 
 ```bash
 docker compose up -d
 ```
 
-### 4. Access the dashboard
+### 4. Open dashboard
 
-Open your browser: `http://YOUR_SERVER_IP:8080`
-
-## Architecture
-
-```
-[Claude/AI] ←→ [MCP Server] ←→ [Core Engine] ←→ [Network Devices]
-                                      ↑
-                                [Web Dashboard]
-                                      ↑
-                              [Remote Agents] → [Windows AD]
+```text
+http://localhost:8080
 ```
 
-## Development Setup
+If you deploy on a remote host, replace `localhost` with the server IP or DNS name.
+
+## Development setup
 
 ```bash
-# Clone
-git clone https://github.com/nstalej/netvault.git
-cd netvault
+# Create environment
+python -m venv .venv
+source .venv/bin/activate  # Windows Git Bash / Linux / macOS
 
-# Create Conda environment
-conda env create -f environment.yml
-conda activate netvault
-
-# Copy config
-cp .env.example .env
+# Install dependencies
+pip install -r requirements.txt
+pip install -r requirements-dev.txt
 
 # Run locally
 python -m core.main
 ```
 
-## Windows AD Agent
+Alternative Conda workflow:
 
-The Windows agent runs on your Domain Controller (or any server with AD access)
-and reports back to the NetVault container.
+```bash
+conda env create -f environment.yml
+conda activate netvault
+python -m core.main
+```
 
-Download and installation instructions: see `agents/windows_ad/README.md`
+## Verification
+
+```bash
+pytest
+python scripts/verify_api.py
+python scripts/verify_device_manager.py
+python scripts/verify_ssh_parsers.py
+```
+
+## Example support workflow
+
+1. A device or network segment is reported as degraded.
+2. NetVault collects device status, recent checks, and audit evidence.
+3. The support engineer reviews dashboard data and logs.
+4. Findings are summarized into a ticket-ready incident note.
+5. A recurring issue becomes a documented runbook.
+6. An AI assistant can help draft explanations, but the engineer validates the diagnosis.
+
+## Documentation
+
+- [Quickstart guide](docs/guides/quickstart.md)
+- [API endpoints](docs/api/endpoints.md)
+- [Windows AD agent guide](agents/windows_ad/README.md)
+- [Portfolio support case study](docs/portfolio-support-case-study.md)
+
+## Roadmap
+
+- Improve sample data and demo deployment instructions.
+- Add more realistic network troubleshooting examples.
+- Expand runbook documentation for DNS, latency, port reachability, and device availability.
+- Add screenshots or demo GIFs of the dashboard.
+- Add CI checks for backend tests and documentation linting.
+- Improve MCP tools for incident summarization and support-ticket drafting.
+
+## About
+
+Created by [Alejandro Castillo](https://github.com/Nstalej), Electronic Engineer focused on network/infrastructure support, technical documentation, troubleshooting, and AI-assisted automation.
