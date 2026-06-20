@@ -4,7 +4,7 @@
 
 # Core Framework
 fastapi==0.136.*
-uvicorn[standard]==0.38.*
+uvicorn[standard]==0.48.*
 
 # Configuration
 python-dotenv==1.2.*
