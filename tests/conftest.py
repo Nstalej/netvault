@@ -1,4 +1,3 @@
-import asyncio
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 
@@ -17,13 +16,6 @@ from core.engine.device_manager import DeviceManager, get_device_manager
 # Devices and credentials routes are registered under /api (not /api/v1).
 API_PREFIX = "/api"
 HEALTH_PATH = "/health"
-
-
-@pytest.fixture(scope="session")
-def event_loop():
-    loop = asyncio.new_event_loop()
-    yield loop
-    loop.close()
 
 
 @pytest.fixture(scope="session")

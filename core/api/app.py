@@ -107,9 +107,6 @@ async def lifespan(app: FastAPI):
         if hasattr(app.state, "device_manager"):
             await app.state.device_manager.stop_scheduled_polling()
         if hasattr(app.state, "scheduler"):
-        if hasattr(app.state, 'device_manager'):
-            await app.state.device_manager.stop_scheduled_polling()
-        if hasattr(app.state, 'scheduler'):
             await app.state.scheduler.stop()
         if hasattr(app.state, "db"):
             await app.state.db.disconnect()

@@ -1,4 +1,4 @@
-name: Deploy to App Instance
+name: Deploy to Production
 
 on:
   push:
@@ -24,3 +24,4 @@ jobs:
             docker compose up -d
             sleep 10
             curl -f http://localhost:8080/health || exit 1
+            echo "Deploy successful"
